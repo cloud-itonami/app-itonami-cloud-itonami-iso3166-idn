@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-idn
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.publicsectormarketentrycomplianceidn.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-idn")
+  (:iri-base "https://itonami.cloud/ns/public-sector-market-entry-compliance-idn#")
+
+  (class :public-sector-market-entry-compliance-idn/MarketEntryEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:public-sector-market-entry-compliance-idn/DomainGovernedArtifact])
+    (:primary-key :public-sector-market-entry-compliance-idn/entityId)
+    (:required [:public-sector-market-entry-compliance-idn/entityId :public-sector-market-entry-compliance-idn/nibNumber :public-sector-market-entry-compliance-idn/legalName :public-sector-market-entry-compliance-idn/iso3166Code :public-sector-market-entry-compliance-idn/registrationTimestamp :public-sector-market-entry-compliance-idn/isActive])
+    (:invariant "An entity may only advance to the next phase when all mandatory phases prior to it have a corresponding ComplianceRegistryRecord with decisi")
+    (:meaning "governor"))
+
+  (class :public-sector-market-entry-compliance-idn/StatuteProvision
+    (:extends [:kotoba/Resource])
+    (:implements [:public-sector-market-entry-compliance-idn/DomainGovernedArtifact])
+    (:primary-key :public-sector-market-entry-compliance-idn/provisionId)
+    (:required [:public-sector-market-entry-compliance-idn/provisionId :public-sector-market-entry-compliance-idn/statuteCode :public-sector-market-entry-compliance-idn/articleNumber :public-sector-market-entry-compliance-idn/provisionText :public-sector-market-entry-compliance-idn/sourceUrl :public-sector-market-entry-compliance-idn/retrievedAt :public-sector-market-entry-compliance-idn/entityId :public-sector-market-entry-compliance-idn/catalogEntryId])
+    (:invariant "Every StatuteProvision must have a non-null sourceUrl and retrievedAt timestamp; provisions without verified provenance are excluded from th")
+    (:meaning "fact-source"))
+
+  (class :public-sector-market-entry-compliance-idn/CultureCatalogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:public-sector-market-entry-compliance-idn/DomainGovernedArtifact])
+    (:primary-key :public-sector-market-entry-compliance-idn/catalogEntryId)
+    (:required [:public-sector-market-entry-compliance-idn/catalogEntryId :public-sector-market-entry-compliance-idn/category :public-sector-market-entry-compliance-idn/entryName :public-sector-market-entry-compliance-idn/summary :public-sector-market-entry-compliance-idn/sourceUrl :public-sector-market-entry-compliance-idn/retrievedAt])
+    (:invariant "No CultureCatalogEntry may exist without a sourceUrl that was actually fetched and read on or before its retrievedAt timestamp; entries not")
+    (:meaning "catalog-guard"))
+
+  (class :public-sector-market-entry-compliance-idn/MarketEntryPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:public-sector-market-entry-compliance-idn/DomainGovernedArtifact])
+    (:primary-key :public-sector-market-entry-compliance-idn/phaseId)
+    (:required [:public-sector-market-entry-compliance-idn/phaseId :public-sector-market-entry-compliance-idn/phaseName :public-sector-market-entry-compliance-idn/sequenceOrder :public-sector-market-entry-compliance-idn/isMandatory :public-sector-market-entry-compliance-idn/estimatedDurationDays])
+    (:invariant "ComplianceRegistryRecord entries are append-only; once written, no field may be mutated. Any correction requires a new record referencing th")
+    (:meaning "audit-ledger"))
+
+  (class :public-sector-market-entry-compliance-idn/ComplianceRegistryRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:public-sector-market-entry-compliance-idn/DomainGovernedArtifact])
+    (:primary-key :public-sector-market-entry-compliance-idn/recordId)
+    (:required [:public-sector-market-entry-compliance-idn/recordId :public-sector-market-entry-compliance-idn/eventTimestamp :public-sector-market-entry-compliance-idn/decisionOutcome :public-sector-market-entry-compliance-idn/governorSignature :public-sector-market-entry-compliance-idn/auditTrailHash :public-sector-market-entry-compliance-idn/entityId :public-sector-market-entry-compliance-idn/phaseId])
+    (:invariant "A MarketEntryEntity cannot proceed to document-submission phase unless it has at least one IdentityVerification with verificationResult of '")
+    (:meaning "identity-guard"))
+
+  (class :public-sector-market-entry-compliance-idn/IdentityVerification
+    (:extends [:kotoba/Resource])
+    (:implements [:public-sector-market-entry-compliance-idn/DomainGovernedArtifact])
+    (:primary-key :public-sector-market-entry-compliance-idn/verificationId)
+    (:required [:public-sector-market-entry-compliance-idn/verificationId :public-sector-market-entry-compliance-idn/verificationMethod :public-sector-market-entry-compliance-idn/verificationResult :public-sector-market-entry-compliance-idn/verifiedAt :public-sector-market-entry-compliance-idn/confidenceScore :public-sector-market-entry-compliance-idn/entityId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A verification record confirming the identity and standing of a market-entry entity against national identity and business-registration databases."))
+
+  (relation :public-sector-market-entry-compliance-idn/entityStatuteProvision
+    (:from :public-sector-market-entry-compliance-idn/MarketEntryEntity)
+    (:to :public-sector-market-entry-compliance-idn/StatuteProvision)
+    (:foreign-key :public-sector-market-entry-compliance-idn/entityId))
+
+  (relation :public-sector-market-entry-compliance-idn/entityComplianceRecord
+    (:from :public-sector-market-entry-compliance-idn/MarketEntryEntity)
+    (:to :public-sector-market-entry-compliance-idn/ComplianceRegistryRecord)
+    (:foreign-key :public-sector-market-entry-compliance-idn/entityId))
+
+  (relation :public-sector-market-entry-compliance-idn/entityIdentityVerification
+    (:from :public-sector-market-entry-compliance-idn/MarketEntryEntity)
+    (:to :public-sector-market-entry-compliance-idn/IdentityVerification)
+    (:foreign-key :public-sector-market-entry-compliance-idn/entityId))
+
+  (relation :public-sector-market-entry-compliance-idn/phaseComplianceRecord
+    (:from :public-sector-market-entry-compliance-idn/MarketEntryPhase)
+    (:to :public-sector-market-entry-compliance-idn/ComplianceRegistryRecord)
+    (:foreign-key :public-sector-market-entry-compliance-idn/phaseId))
+
+  (relation :public-sector-market-entry-compliance-idn/catalogEntryCultureProvenance
+    (:from :public-sector-market-entry-compliance-idn/CultureCatalogEntry)
+    (:to :public-sector-market-entry-compliance-idn/StatuteProvision)
+    (:foreign-key :public-sector-market-entry-compliance-idn/catalogEntryId))
+
+  (action :public-sector-market-entry-compliance-idn/register-market-entry-entity
+    (:target :public-sector-market-entry-compliance-idn/MarketEntryEntity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new MarketEntryEntity record with NIB validation and ISO 3166 IDN code assignment, initiating the compliance lifecycle."))
+
+  (action :public-sector-market-entry-compliance-idn/verify-entity-identity
+    (:target :public-sector-market-entry-compliance-idn/IdentityVerification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers an identity verification check against national databases for the specified MarketEntryEntity and creates an IdentityVerification record."))
+
+  (action :public-sector-market-entry-compliance-idn/record-compliance-decision
+    (:target :public-sector-market-entry-compliance-idn/ComplianceRegistryRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable audit-ledger record capturing a compliance decision outcome for a market-entry entity and its applicable statute provisions."))
+
+  (action :public-sector-market-entry-compliance-idn/advance-market-entry-phase
+    (:target :public-sector-market-entry-compliance-idn/MarketEntryPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a market-entry entity's current phase to the next mandatory phase in the compliance lifecycle sequence."))
+
+  (action :public-sector-market-entry-compliance-idn/ingest-culture-catalog-entry
+    (:target :public-sector-market-entry-compliance-idn/CultureCatalogEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Adds a new regional-culture catalog entry for Indonesia with mandatory source-URL citation and retrieval timestamp, enforcing the no-fabrication invariant."))
+
+)
