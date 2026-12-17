@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarketEntryEntity } from './MarketEntryEntity.js';
-import type { CultureCatalogEntry } from './CultureCatalogEntry.js';
+import type { Iso3166IdnConceptNode } from './Iso3166IdnConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,41 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace StatuteProvision {
+export namespace Iso3166IdnCrosswalkEdge {
   export type PropertyKeys =
-    | 'articleNumber'
-    | 'catalogEntryId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'provisionId'
-    | 'provisionText'
-    | 'retrievedAt'
-    | 'sourceUrl'
-    | 'statuteCode'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly citedEntries: $SingleLinkAccessor<CultureCatalogEntry>;
-    readonly governingEntities: $SingleLinkAccessor<MarketEntryEntity>;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166IdnConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArticleNumber'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly articleNumber: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CatalogEntryId'
+     *   display name: 'ConceptNodeId'
      */
-    readonly catalogEntryId: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -60,15 +58,15 @@ export namespace StatuteProvision {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -84,33 +82,33 @@ export namespace StatuteProvision {
     /**
      *   property status: active
      *
-     *   display name: 'ProvisionId'
+     *   display name: 'MappingRelation'
      */
-    readonly provisionId: $PropType['string'];
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProvisionText'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly provisionText: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RetrievedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly retrievedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceUrl'
+     *   display name: 'TargetConceptCode'
      */
-    readonly sourceUrl: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StatuteCode'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly statuteCode: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -126,35 +124,35 @@ export namespace StatuteProvision {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<StatuteProvision, StatuteProvision.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166IdnCrosswalkEdge, Iso3166IdnCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StatuteProvision.Props = keyof StatuteProvision.Props,
-  > = $Osdk.Instance<StatuteProvision, OPTIONS, K>;
+    K extends keyof Iso3166IdnCrosswalkEdge.Props = keyof Iso3166IdnCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166IdnCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StatuteProvision.Props = keyof StatuteProvision.Props,
+    K extends keyof Iso3166IdnCrosswalkEdge.Props = keyof Iso3166IdnCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface StatuteProvision extends $ObjectTypeDefinition {
+export interface Iso3166IdnCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'StatuteProvision';
-  primaryKeyApiName: 'provisionId';
+  apiName: 'Iso3166IdnCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: StatuteProvision.ObjectSet;
-    props: StatuteProvision.Props;
-    linksType: StatuteProvision.Links;
-    strictProps: StatuteProvision.StrictProps;
-    requiredProps: 'provisionId';
-    apiName: 'StatuteProvision';
-    description: 'A single provision or article from Indonesian statute or regulation relevant to market-entry compliance, sourced from official legal databases.';
-    displayName: 'Statute Provision';
+    objectSet: Iso3166IdnCrosswalkEdge.ObjectSet;
+    props: Iso3166IdnCrosswalkEdge.Props;
+    linksType: Iso3166IdnCrosswalkEdge.Links;
+    strictProps: Iso3166IdnCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166IdnCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-IDN concepts to external registries.';
+    displayName: 'ISO3166-IDN Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,31 +160,30 @@ export interface StatuteProvision extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      citedEntries: $ObjectMetadata.Link<CultureCatalogEntry, false>;
-      governingEntities: $ObjectMetadata.Link<MarketEntryEntity, false>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166IdnConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'provisionId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ArticleNumber'
+       *   display name: 'CanonicalTargetId'
        */
-      articleNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CatalogEntryId'
+       *   display name: 'ConceptNodeId'
        */
-      catalogEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +193,15 @@ export interface StatuteProvision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,33 +217,33 @@ export interface StatuteProvision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProvisionId'
+       *   display name: 'MappingRelation'
        */
-      provisionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProvisionText'
+       *   display name: 'OntologyVerificationState'
        */
-      provisionText: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RetrievedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      retrievedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceUrl'
+       *   display name: 'TargetConceptCode'
        */
-      sourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StatuteCode'
+       *   display name: 'TargetSchemeCode'
        */
-      statuteCode: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -260,21 +257,21 @@ export interface StatuteProvision extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.StatuteProvision';
+    rid: 'ri.Iso3166IdnCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'provisionId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const StatuteProvision = {
+export const Iso3166IdnCrosswalkEdge = {
   type: 'object',
-  apiName: 'StatuteProvision',
+  apiName: 'Iso3166IdnCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'provisionId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.StatuteProvision',
+    rid: 'ri.Iso3166IdnCrosswalkEdge',
   },
-} satisfies StatuteProvision & { internalDoNotUseMetadata: { rid: string } } as StatuteProvision;
+} satisfies Iso3166IdnCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166IdnCrosswalkEdge;
